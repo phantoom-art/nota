@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semester Calculator (LMD)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="brand">
+  <header>
+    <span class="logo">Moyenne</span>
+    <div class="controls">
+      <div id="themes" role="group" aria-label="Color theme">
+        <button data-accent="indigo" style="--dot:#a21caf" aria-label="Violet"></button>
+        <button data-accent="emerald" style="--dot:#047857" aria-label="Forest"></button>
+        <button data-accent="rose" style="--dot:#be185d" aria-label="Plum"></button>
+        <button data-accent="amber" style="--dot:#0369a1" aria-label="Ocean"></button>
+      </div>
+      <button id="mode" class="btn ghost"></button>
+    </div>
+  </header>
+  <div class="hero">
+    <h1>Know your semester average</h1>
+    <p>Enter your TD, TP and exam marks and see where you stand, using LMD weighting.</p>
+    <button class="btn" onclick="document.getElementById('add').click()">Add a module</button>
+  </div>
+  </div>
+
+  <main>
+    <section>
+      <div id="modules"></div>
+      <p id="empty">No modules yet. Add your first one.</p>
+      <div class="actions">
+        <button id="add" class="btn">Add module</button>
+        <button id="reset" class="btn ghost">Clear all</button>
+      </div>
+    </section>
+
+    <aside aria-live="polite">
+      <span>Semester average</span>
+      <strong id="average">--</strong>
+      <div class="ruler"><i id="fill"></i></div>
+      <div class="scale"><span>0</span><span>10</span><span>20</span></div>
+      <p id="status"></p>
+      <p id="detail"></p>
+    </aside>
+  </main>
+
+  <section class="faq">
+    <h2>Common questions</h2>
+    <details open><summary>How is a module grade calculated?</summary><p>CC counts for 40% and the exam for 60%.</p></details>
+    <details><summary>What if a module has a TP?</summary><p>CC is the average of your TD and TP marks.</p></details>
+    <details><summary>How is the semester average calculated?</summary><p>Each module grade is multiplied by its coefficient, then the total is divided by the sum of coefficients.</p></details>
+    <details><summary>Where are my marks saved?</summary><p>In this browser only.</p></details>
+  </section>
+  <footer>Moyenne, a semester calculator for LMD students</footer>
+
+  <template id="tpl">
+    <article class="card">
+      <div class="row">
+        <input class="name" data-k="name" placeholder="Module name" aria-label="Module name">
+        <button class="btn ghost remove">Remove</button>
+      </div>
+      <label class="check"><input type="checkbox" data-k="hasTp"> This module has a TP</label>
+      <div class="fields">
+        <label>Coef <input type="number" data-k="coef" min="1" max="20" step="1" inputmode="numeric"></label>
+        <label>TD <input type="number" data-k="td" min="0" max="20" step="0.25" inputmode="decimal"></label>
+        <label class="tp">TP <input type="number" data-k="tp" min="0" max="20" step="0.25" inputmode="decimal"></label>
+        <label>Exam <input type="number" data-k="exam" min="0" max="20" step="0.25" inputmode="decimal"></label>
+      </div>
+      <output></output>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
