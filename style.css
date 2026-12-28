@@ -65,7 +65,8 @@ input:not([type="checkbox"]) { width: 100%; min-width: 0; background: var(--bg);
 .nota-tp-toggle { isolation: isolate; position: relative; display: block; height: 30px; width: 60px; flex: 0 0 60px; border-radius: 15px; overflow: hidden; box-shadow: -8px -4px 8px 0px #ffffff, 8px 4px 12px 0px #d1d9e6, 4px 4px 4px 0px #d1d9e6 inset, -4px -4px 4px 0px #ffffff inset; }
 .nota-tp-toggle-state { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .nota-tp-indicator { display: block; height: 100%; width: 200%; background: #ecf0f3; border-radius: 15px; transform: translate3d(-75%, 0, 0); transition: transform 0.4s cubic-bezier(0.85, 0.05, 0.18, 1.35); box-shadow: -8px -4px 8px 0px #ffffff, 8px 4px 12px 0px #d1d9e6; }
-.nota-tp-toggle-state:checked ~ .nota-tp-indicator { transform: translate3d(25%, 0, 0); background: var(--accent); box-shadow: -8px -4px 8px 0px color-mix(in srgb, var(--accent) 18%, #ffffff), 8px 4px 12px 0px color-mix(in srgb, var(--accent) 55%, #000000); }
+.nota-tp-toggle-state:checked ~ .nota-tp-indicator { transform: translate3d(25%, 0, 0); background: #111; box-shadow: -8px -4px 8px 0px rgb(255 255 255 / .18), 8px 4px 12px 0px rgb(0 0 0 / .45); }
+:root[data-mode="dark"] .nota-tp-toggle-state:checked ~ .nota-tp-indicator { background: #f4f4f2; box-shadow: -6px -4px 10px 0px rgb(255 255 255 / .12), 6px 4px 12px 0px rgb(0 0 0 / .65); }
 .nota-tp-toggle-state:focus-visible ~ .nota-tp-indicator { outline: 3px solid var(--ring); outline-offset: 3px; }
 :root[data-mode="dark"] .nota-tp-toggle { box-shadow: -6px -4px 10px 0px rgb(66 51 92 / .5), 6px 4px 12px 0px rgb(0 0 0 / .55), 4px 4px 4px 0px rgb(0 0 0 / .45) inset, -4px -4px 4px 0px rgb(66 51 92 / .35) inset; }
 :root[data-mode="dark"] .nota-tp-indicator { background: #342a4a; box-shadow: -6px -4px 10px 0px rgb(66 51 92 / .5), 6px 4px 12px 0px rgb(0 0 0 / .55); }
