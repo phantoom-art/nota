@@ -53,6 +53,32 @@
       <div class="scale"><span>0</span><span>10</span><span>20</span></div>
       <p id="status"></p>
       <p id="detail"></p>
+      <div id="semester-receipt" class="nota-receipt">
+        <div class="nota-receipt-printer">
+          <div class="nota-receipt-display">
+            <div>
+              <span>Total</span>
+              <strong id="receipt-average">--</strong>
+            </div>
+            <span id="receipt-status">Ready</span>
+          </div>
+          <button id="receipt-action" class="nota-receipt-action" type="button">Print receipt</button>
+          <span class="nota-receipt-slot" aria-hidden="true"></span>
+        </div>
+        <div class="nota-receipt-paper">
+          <div class="nota-receipt-sheet">
+            <p class="nota-receipt-store">Nota</p>
+            <p class="nota-receipt-address">Semester summary</p>
+            <div class="nota-receipt-rule"></div>
+            <div id="receipt-list" class="nota-receipt-list"></div>
+            <div class="nota-receipt-rule"></div>
+            <p class="nota-receipt-line"><span>Total coefficient</span><span id="receipt-coefs">0</span></p>
+            <p class="nota-receipt-line"><span>Weighted points</span><span id="receipt-weighted">0.00</span></p>
+            <p class="nota-receipt-line nota-receipt-total"><span>Average</span><span id="receipt-total">--</span></p>
+            <p id="receipt-result" class="nota-receipt-result">Waiting for marks</p>
+          </div>
+        </div>
+      </div>
     </aside>
   </main>
 

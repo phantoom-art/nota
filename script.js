@@ -80,6 +80,36 @@ function update() {
     : incomplete ? 'Provisional' : average >= 10 ? 'Semester passed' : 'Semester not passed';
   status.className = average === null || incomplete ? '' : average >= 10 ? 'good' : 'bad';
   $('#detail').textContent = `${counted} of ${state.modules.length} modules counted, total coef ${coefs}`;
+
+  $('#receipt-average').textContent = average === null ? '--' : average.toFixed(2);
+  $('#receipt-coefs').textContent = String(coefs);
+  $('#receipt-weighted').textContent = round(total).toFixed(2);
+  $('#receipt-total').textContent = average === null ? '--' : average.toFixed(2);
+  $('#receipt-result').textContent = status.textContent;
+
+  const receiptList = $('#receipt-list');
+  receiptList.replaceChildren();
+  state.modules.forEach((m, i) => {
+    const grade = moduleGrade(m);
+    const coef = validCoef(m.coef);
+    const line = document.createElement('p');
+    line.className = 'nota-receipt-line';
+    const name = document.createElement('span');
+    name.className = 'nota-receipt-module';
+    name.textContent = m.name.trim() || `Module ${i + 1}`;
+    const value = document.createElement('span');
+    value.textContent = grade === null || !(coef > 0)
+      ? 'Incomplete'
+      : `${round(grade).toFixed(2)} x ${coef}`;
+    line.append(name, value);
+    receiptList.append(line);
+  });
+  if (!state.modules.length) {
+    const line = document.createElement('p');
+    line.className = 'nota-receipt-line';
+    line.textContent = 'No modules yet';
+    receiptList.append(line);
+  }
   $('#empty').hidden = state.modules.length > 0;
   save();
 }
@@ -147,6 +177,42 @@ $('#themes').addEventListener('click', e => {
 $('#mode').addEventListener('change', () => {
   state.mode = state.mode === 'dark' ? 'light' : 'dark';
   applyTheme();
+});
+
+const receipt = $('#semester-receipt');
+const receiptAction = $('#receipt-action');
+let receiptPhase = 'idle';
+let receiptTimer;
+
+receiptAction.addEventListener('click', () => {
+  window.clearTimeout(receiptTimer);
+  if (receiptPhase === 'idle') {
+    receiptPhase = 'printing';
+    receipt.classList.add('is-printing');
+    receipt.classList.remove('is-printed', 'is-torn');
+    receiptAction.textContent = 'Printing';
+    $('#receipt-status').textContent = 'Printing';
+    receiptAction.setAttribute('aria-disabled', 'true');
+    receiptTimer = window.setTimeout(() => {
+      receiptPhase = 'printed';
+      receipt.classList.remove('is-printing');
+      receipt.classList.add('is-printed');
+      receiptAction.textContent = 'Tear off';
+      receiptAction.removeAttribute('aria-disabled');
+      $('#receipt-status').textContent = 'Pull to tear';
+    }, 900);
+  } else if (receiptPhase === 'printed') {
+    receiptPhase = 'torn';
+    receipt.classList.remove('is-printed');
+    receipt.classList.add('is-torn');
+    receiptAction.textContent = 'New receipt';
+    $('#receipt-status').textContent = 'Thank you';
+  } else if (receiptPhase === 'torn') {
+    receiptPhase = 'idle';
+    receipt.classList.remove('is-torn');
+    receiptAction.textContent = 'Print receipt';
+    $('#receipt-status').textContent = 'Ready';
+  }
 });
 
 applyTheme();
