@@ -83,7 +83,7 @@ aside .good { color: #f4f4f2; }
 aside .bad { color: #aaa; }
 #detail { opacity: .75; }
 
-.nota-receipt { position: relative; width: 100%; max-width: 288px; margin: 18px auto 0; text-align: left; }
+.nota-receipt { position: relative; width: 100%; max-width: 288px; margin: 18px auto 0; text-align: left; touch-action: manipulation; }
 .nota-receipt-printer { position: relative; z-index: 2; border-radius: 22px; background: linear-gradient(180deg, #353535, #1f1f1f 48%, #151515); padding: 12px 12px 22px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -3px 6px rgb(0 0 0 / .45), 0 24px 36px -18px rgb(0 0 0 / .85); }
 .nota-receipt-display { display: flex; height: 58px; align-items: center; justify-content: space-between; border-radius: 14px; background: #080808; padding: 8px 12px; box-shadow: inset 0 2px 7px #000, 0 1px 0 rgb(255 255 255 / .12); }
 .nota-receipt-display > div { display: flex; flex-direction: column; }
@@ -92,6 +92,7 @@ aside .bad { color: #aaa; }
 #receipt-status { color: #aaa; }
 .nota-receipt-action { position: relative; width: 100%; height: 44px; margin-top: 10px; border: 1px solid #fff; border-radius: 12px; background: linear-gradient(180deg, #fff, #ddd); color: #111; font-weight: 700; transition: transform 100ms ease, box-shadow 100ms ease, opacity 200ms ease; box-shadow: inset 0 1px 0 #fff, 0 3px 0 #090909, 0 8px 14px -6px rgb(0 0 0 / .7); }
 .nota-receipt-action:active { transform: translateY(2px); box-shadow: inset 0 1px 0 #fff, 0 1px 0 #090909; }
+.nota-receipt-action:disabled,
 .nota-receipt-action[aria-disabled="true"] { cursor: default; opacity: .7; }
 .nota-receipt-slot { position: absolute; inset: auto 18px 10px; height: 9px; border-radius: 999px; background: #050505; box-shadow: inset 0 2px 4px #000, 0 1px 0 rgb(255 255 255 / .18); }
 .nota-receipt-paper { position: relative; z-index: 1; margin: -3px 28px 0; clip-path: inset(0 -40px -220px); transform: translateY(-86%); opacity: 0; transition: transform 900ms cubic-bezier(.23, 1, .32, 1), opacity 180ms ease; pointer-events: none; }
@@ -99,6 +100,9 @@ aside .bad { color: #aaa; }
 .nota-receipt.is-printed .nota-receipt-paper,
 .nota-receipt.is-torn .nota-receipt-paper { transform: translateY(-16%); opacity: 1; }
 .nota-receipt.is-torn .nota-receipt-paper { transform: translateY(8%) rotate(-1deg); }
+.nota-receipt.is-printed .nota-receipt-paper,
+.nota-receipt.is-torn .nota-receipt-paper { pointer-events: auto; cursor: zoom-in; }
+.nota-receipt-paper:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
 .nota-receipt-sheet { position: relative; padding: 18px 14px 18px; background: linear-gradient(180deg, #efefec, #fff 40%, #f5f5f1); color: #222; font-family: ui-monospace, monospace; font-size: 10.5px; line-height: 16px; text-align: center; filter: drop-shadow(0 16px 16px rgb(0 0 0 / .25)); }
 .nota-receipt-sheet::before,
 .nota-receipt-sheet::after { content: ""; position: absolute; left: 0; right: 0; height: 5px; background: radial-gradient(circle at 2.5px 5px, transparent 3px, #efefec 3.5px) 0 0 / 5px 5px repeat-x; }
@@ -112,11 +116,42 @@ aside .bad { color: #aaa; }
 .nota-receipt-module { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nota-receipt-total { margin-top: 5px; font-size: 14px; font-weight: 700; }
 .nota-receipt-result { margin-top: 8px; text-align: center; }
+.nota-receipt-hint { margin-top: 6px; color: #aaa; font-size: 11px; text-align: center; }
+.nota-receipt-ready-hint { margin-top: 10px; color: #aaa; font-size: 12px; text-align: center; }
+.nota-receipt-ready-hint[hidden] { display: none; }
+.nota-receipt-dialog { position: fixed; inset: max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom)); width: min(480px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px); margin: auto; overflow: auto; overscroll-behavior: contain; padding: clamp(12px, 4vw, 24px); border: 1px solid #444; border-radius: 20px; background: #191919; color: #f4f4f2; box-shadow: 0 24px 80px rgb(0 0 0 / .55); }
+.nota-receipt-dialog::backdrop { background: rgb(0 0 0 / .72); backdrop-filter: blur(4px); }
+.nota-receipt-dialog #receipt-dialog-content { max-width: 360px; margin: 12px auto 0; }
+.nota-receipt-dialog .nota-receipt-sheet { padding: 30px 24px; font-size: 14px; line-height: 1.7; }
+.nota-receipt-dialog .nota-receipt-module { max-width: 210px; }
+.nota-receipt-dialog .nota-receipt-store { font-size: 24px; line-height: 1.3; }
+.nota-receipt-dialog .nota-receipt-address { font-size: 14px; }
+.nota-receipt-dialog .nota-receipt-rule { margin: 14px 0; }
+.nota-receipt-dialog .nota-receipt-total { font-size: 18px; }
+.nota-receipt-dialog .nota-receipt-close { display: block; min-width: 44px; min-height: 44px; margin-left: auto; padding: 7px 14px; border: 1px solid #777; border-radius: 999px; background: transparent; color: inherit; touch-action: manipulation; }
+.nota-receipt-dialog .nota-receipt-close:hover { background: #333; }
+
+@media (max-width: 480px) {
+  .nota-receipt { max-width: 260px; margin-top: 14px; }
+  .nota-receipt-printer { padding: 10px 10px 20px; }
+  .nota-receipt-paper { margin-right: 20px; margin-left: 20px; }
+  .nota-receipt-sheet { padding: 16px 10px; font-size: 10px; }
+  .nota-receipt-module { max-width: 105px; }
+  .nota-receipt-dialog { width: calc(100vw - 24px); padding: 14px 12px; border-radius: 16px; }
+  .nota-receipt-dialog #receipt-dialog-content { width: 100%; }
+  .nota-receipt-dialog .nota-receipt-sheet { padding: 22px 14px; font-size: 13px; }
+  .nota-receipt-dialog .nota-receipt-module { max-width: min(60vw, 190px); }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .nota-receipt-dialog { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+}
 
 @media (max-width: 760px) {
   .controls { gap: 8px; }
-  main { grid-template-columns: 1fr; }
-  aside { order: -1; top: 8px; z-index: 1; padding: 12px 18px; }
+  main { display: flex; flex-direction: column; }
+  main > section { order: 0; width: 100%; }
+  main > aside { position: static; order: 1; width: 100%; padding: 12px 18px; }
   #average { font-size: 2.6rem; }
   .scale, #detail { display: none; }
   .fields { grid-template-columns: repeat(2, 1fr); }

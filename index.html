@@ -62,10 +62,10 @@
             </div>
             <span id="receipt-status">Ready</span>
           </div>
-          <button id="receipt-action" class="nota-receipt-action" type="button">Print receipt</button>
+          <button id="receipt-action" class="nota-receipt-action" type="button" disabled>Print receipt</button>
           <span class="nota-receipt-slot" aria-hidden="true"></span>
         </div>
-        <div class="nota-receipt-paper">
+        <div class="nota-receipt-paper" role="button" tabindex="0" aria-label="Enlarge semester receipt" aria-haspopup="dialog" aria-disabled="true">
           <div class="nota-receipt-sheet">
             <p class="nota-receipt-store">Nota</p>
             <p class="nota-receipt-address">Semester summary</p>
@@ -78,9 +78,16 @@
             <p id="receipt-result" class="nota-receipt-result">Waiting for marks</p>
           </div>
         </div>
+        <p class="nota-receipt-hint">Tap receipt to enlarge</p>
+        <p id="receipt-ready-hint" class="nota-receipt-ready-hint">Complete all module marks to show and print your average.</p>
       </div>
     </aside>
   </main>
+
+  <dialog id="receipt-dialog" class="nota-receipt-dialog" aria-label="Semester receipt">
+    <button id="receipt-close" class="nota-receipt-close" type="button" aria-label="Close enlarged receipt">Close</button>
+    <div id="receipt-dialog-content"></div>
+  </dialog>
 
   <section class="faq">
     <h2>Common questions</h2>

@@ -23,6 +23,14 @@ const state = {
   accent: ['black', 'charcoal', 'gray', 'silver'].includes(saved.accent) ? saved.accent : 'black',
   mode: saved.mode === 'light' ? 'light' : 'dark',
 };
+const receipt = $('#semester-receipt');
+const receiptAction = $('#receipt-action');
+const receiptPaper = $('.nota-receipt-paper', receipt);
+const receiptDialog = $('#receipt-dialog');
+const receiptDialogContent = $('#receipt-dialog-content');
+let receiptPhase = 'idle';
+let receiptTimer;
+
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
 }
@@ -76,10 +84,25 @@ function update() {
   $('#fill').style.width = `${(average || 0) * 5}%`;
   const status = $('#status');
   const incomplete = counted < state.modules.length;
+  const receiptReady = state.modules.length > 0 && !incomplete;
   status.textContent = average === null ? 'Waiting for marks'
     : incomplete ? 'Provisional' : average >= 10 ? 'Semester passed' : 'Semester not passed';
   status.className = average === null || incomplete ? '' : average >= 10 ? 'good' : 'bad';
   $('#detail').textContent = `${counted} of ${state.modules.length} modules counted, total coef ${coefs}`;
+  $('aside').classList.toggle('receipt-ready', receiptReady);
+  $('#receipt-ready-hint').hidden = receiptReady;
+  receiptAction.disabled = !receiptReady || receiptPhase === 'printing';
+
+  if (!receiptReady && receiptPhase !== 'idle') {
+    window.clearTimeout(receiptTimer);
+    receiptPhase = 'idle';
+    receipt.classList.remove('is-printing', 'is-printed', 'is-torn');
+    receiptAction.textContent = 'Print receipt';
+    receiptAction.removeAttribute('aria-disabled');
+    receiptPaper.setAttribute('aria-disabled', 'true');
+    $('#receipt-status').textContent = 'Complete marks';
+    if (receiptDialog.open) receiptDialog.close();
+  }
 
   $('#receipt-average').textContent = average === null ? '--' : average.toFixed(2);
   $('#receipt-coefs').textContent = String(coefs);
@@ -179,10 +202,24 @@ $('#mode').addEventListener('change', () => {
   applyTheme();
 });
 
-const receipt = $('#semester-receipt');
-const receiptAction = $('#receipt-action');
-let receiptPhase = 'idle';
-let receiptTimer;
+function openReceipt() {
+  if (receiptPhase !== 'printed' && receiptPhase !== 'torn') return;
+  receiptDialogContent.replaceChildren($('.nota-receipt-sheet', receipt).cloneNode(true));
+  receiptDialog.showModal();
+}
+
+receiptPaper.addEventListener('click', openReceipt);
+receiptPaper.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    openReceipt();
+  }
+});
+$('#receipt-close').addEventListener('click', () => receiptDialog.close());
+receiptDialog.addEventListener('click', event => {
+  if (event.target === receiptDialog) receiptDialog.close();
+});
+receiptDialog.addEventListener('close', () => receiptPaper.focus());
 
 receiptAction.addEventListener('click', () => {
   window.clearTimeout(receiptTimer);
@@ -193,12 +230,15 @@ receiptAction.addEventListener('click', () => {
     receiptAction.textContent = 'Printing';
     $('#receipt-status').textContent = 'Printing';
     receiptAction.setAttribute('aria-disabled', 'true');
+    receiptAction.disabled = true;
     receiptTimer = window.setTimeout(() => {
       receiptPhase = 'printed';
       receipt.classList.remove('is-printing');
       receipt.classList.add('is-printed');
       receiptAction.textContent = 'Tear off';
       receiptAction.removeAttribute('aria-disabled');
+      receiptAction.disabled = false;
+      receiptPaper.removeAttribute('aria-disabled');
       $('#receipt-status').textContent = 'Pull to tear';
     }, 900);
   } else if (receiptPhase === 'printed') {
@@ -211,6 +251,8 @@ receiptAction.addEventListener('click', () => {
     receiptPhase = 'idle';
     receipt.classList.remove('is-torn');
     receiptAction.textContent = 'Print receipt';
+    receiptAction.disabled = false;
+    receiptPaper.setAttribute('aria-disabled', 'true');
     $('#receipt-status').textContent = 'Ready';
   }
 });
