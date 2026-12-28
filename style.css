@@ -1,3 +1,8 @@
+/*
+From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/great-skunk-8
+MIT License, Copyright (c) mobinkakei (Mobeen)
+*/
+
 /* 60% --bg | 30% --brand and --surface | 10% --accent */
 :root { --bg:#f7f5fc; --surface:#fff; --text:#171226; --muted:#625a78; --line:#e2dcf0; --brand:#32105c; --accent:#a21caf; --hi:#e879f9; --ink:#fff; --ring:var(--accent); --good:#047857; --bad:#be123c; color-scheme: light; }
 :root[data-accent="emerald"] { --brand:#0b332c; --accent:#047857; --hi:#6ee7b7; }
@@ -32,9 +37,14 @@ button:active { transform: scale(.97); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; margin-bottom: 16px; box-shadow: 0 12px 30px rgb(20 24 39 / .08); }
 .row { flex-wrap: nowrap; }
 input:not([type="checkbox"]) { width: 100%; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-input[type="checkbox"] { accent-color: var(--brand); width: 18px; height: 18px; }
-:root[data-mode="dark"] input[type="checkbox"] { accent-color: var(--accent); }
-.check { display: flex; gap: 8px; align-items: center; margin: 14px 0; }
+.nota-tp-check { display: inline-flex; align-items: center; gap: 12px; margin: 14px 0; cursor: pointer; color: var(--text); }
+.nota-tp-toggle { isolation: isolate; position: relative; display: block; height: 30px; width: 60px; flex: 0 0 60px; border-radius: 15px; overflow: hidden; box-shadow: -8px -4px 8px 0px #ffffff, 8px 4px 12px 0px #d1d9e6, 4px 4px 4px 0px #d1d9e6 inset, -4px -4px 4px 0px #ffffff inset; }
+.nota-tp-toggle-state { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.nota-tp-indicator { display: block; height: 100%; width: 200%; background: #ecf0f3; border-radius: 15px; transform: translate3d(-75%, 0, 0); transition: transform 0.4s cubic-bezier(0.85, 0.05, 0.18, 1.35); box-shadow: -8px -4px 8px 0px #ffffff, 8px 4px 12px 0px #d1d9e6; }
+.nota-tp-toggle-state:checked ~ .nota-tp-indicator { transform: translate3d(25%, 0, 0); background: var(--accent); box-shadow: -8px -4px 8px 0px color-mix(in srgb, var(--accent) 18%, #ffffff), 8px 4px 12px 0px color-mix(in srgb, var(--accent) 55%, #000000); }
+.nota-tp-toggle-state:focus-visible ~ .nota-tp-indicator { outline: 3px solid var(--ring); outline-offset: 3px; }
+:root[data-mode="dark"] .nota-tp-toggle { box-shadow: -6px -4px 10px 0px rgb(66 51 92 / .5), 6px 4px 12px 0px rgb(0 0 0 / .55), 4px 4px 4px 0px rgb(0 0 0 / .45) inset, -4px -4px 4px 0px rgb(66 51 92 / .35) inset; }
+:root[data-mode="dark"] .nota-tp-indicator { background: #342a4a; box-shadow: -6px -4px 10px 0px rgb(66 51 92 / .5), 6px 4px 12px 0px rgb(0 0 0 / .55); }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; color: var(--muted); }
 .card:not(.has-tp) .tp { display: none; }
 output { display: block; margin-top: 14px; color: var(--muted); font-weight: 500; }
