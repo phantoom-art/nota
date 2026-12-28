@@ -3,6 +3,7 @@
 **Every mark counts.**
 
 Simple, sharp, and named after the word for *grade* across Europe, **Nota** turns the 40/60 weighting rules into an instant visual ruler—saved locally on your device, built to stay fast offline.
+[Live Demo](https://phantoom-art.github.io/nota/) · [Report a Bug](https://github.com/phantoom-art/nota/issues)
 
 ## Features
 - **LMD Weighting:** Automatically calculates module grades (40% CC / 60% Exam), with optional TP averaging.
