@@ -20,7 +20,7 @@ const state = {
       hasTp: module.hasTp === true,
     }))
     : [],
-  accent: ['indigo', 'emerald', 'rose', 'amber'].includes(saved.accent) ? saved.accent : 'indigo',
+  accent: ['black', 'charcoal', 'gray', 'silver'].includes(saved.accent) ? saved.accent : 'black',
   mode: saved.mode === 'light' ? 'light' : 'dark',
 };
 function save() {

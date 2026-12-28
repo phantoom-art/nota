@@ -3,18 +3,11 @@ From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/great-skunk-8
 MIT License, Copyright (c) mobinkakei (Mobeen)
 */
 
-/* 60% --bg | 30% --brand and --surface | 10% --accent */
-:root { --bg:#f7f5fc; --surface:#fff; --text:#171226; --muted:#625a78; --line:#e2dcf0; --brand:#32105c; --accent:#a21caf; --hi:#e879f9; --ink:#fff; --ring:var(--accent); --good:#047857; --bad:#be123c; color-scheme: light; }
-:root[data-accent="emerald"] { --brand:#0b332c; --accent:#047857; --hi:#6ee7b7; }
-:root[data-accent="rose"] { --brand:#4c0f2c; --accent:#be185d; --hi:#f9a8d4; }
-:root[data-accent="amber"] { --brand:#0c2a52; --accent:#0369a1; --hi:#7dd3fc; }
-:root[data-mode="dark"] { --bg:#0a0614; --surface:#171024; --text:#efeaf8; --muted:#a79fbc; --line:#342a4a; --ring:var(--hi); --good:#6ee7b7; --bad:#fda4af; color-scheme: dark; }
-
 /* Modern monochrome theme */
 :root { --bg:#f4f4f2; --surface:#fff; --text:#111; --muted:#686868; --line:#deded9; --brand:#111; --accent:#111; --hi:#fff; --ink:#fff; --ring:#111; --good:#111; --bad:#656565; }
-:root[data-accent="emerald"],
-:root[data-accent="rose"],
-:root[data-accent="amber"] { --brand:#111; --accent:#111; --hi:#fff; }
+:root[data-accent="charcoal"],
+:root[data-accent="gray"],
+:root[data-accent="silver"] { --brand:#111; --accent:#111; --hi:#fff; }
 :root[data-mode="dark"] { --bg:#0a0a0a; --surface:#161616; --text:#f4f4f2; --muted:#aaa; --line:#303030; --brand:#050505; --accent:#f4f4f2; --hi:#fff; --ink:#111; --ring:#fff; --good:#f4f4f2; --bad:#aaa; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -68,8 +61,8 @@ input:not([type="checkbox"]) { width: 100%; min-width: 0; background: var(--bg);
 .nota-tp-toggle-state:checked ~ .nota-tp-indicator { transform: translate3d(25%, 0, 0); background: #111; box-shadow: -8px -4px 8px 0px rgb(255 255 255 / .18), 8px 4px 12px 0px rgb(0 0 0 / .45); }
 :root[data-mode="dark"] .nota-tp-toggle-state:checked ~ .nota-tp-indicator { background: #f4f4f2; box-shadow: -6px -4px 10px 0px rgb(255 255 255 / .12), 6px 4px 12px 0px rgb(0 0 0 / .65); }
 .nota-tp-toggle-state:focus-visible ~ .nota-tp-indicator { outline: 3px solid var(--ring); outline-offset: 3px; }
-:root[data-mode="dark"] .nota-tp-toggle { box-shadow: -6px -4px 10px 0px rgb(66 51 92 / .5), 6px 4px 12px 0px rgb(0 0 0 / .55), 4px 4px 4px 0px rgb(0 0 0 / .45) inset, -4px -4px 4px 0px rgb(66 51 92 / .35) inset; }
-:root[data-mode="dark"] .nota-tp-indicator { background: #342a4a; box-shadow: -6px -4px 10px 0px rgb(66 51 92 / .5), 6px 4px 12px 0px rgb(0 0 0 / .55); }
+:root[data-mode="dark"] .nota-tp-toggle { box-shadow: -6px -4px 10px 0px rgb(255 255 255 / .08), 6px 4px 12px 0px rgb(0 0 0 / .55), 4px 4px 4px 0px rgb(0 0 0 / .45) inset, -4px -4px 4px 0px rgb(255 255 255 / .06) inset; }
+:root[data-mode="dark"] .nota-tp-indicator { background: #303030; box-shadow: -6px -4px 10px 0px rgb(255 255 255 / .08), 6px 4px 12px 0px rgb(0 0 0 / .55); }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; color: var(--muted); }
 .card:not(.has-tp) .tp { display: none; }
 output { display: block; margin-top: 14px; color: var(--muted); font-weight: 500; }
@@ -86,8 +79,8 @@ aside { position: sticky; top: 16px; background: var(--brand); color: #fff; bord
 #fill { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 .scale { display: flex; justify-content: space-between; font-size: .85rem; opacity: .75; }
 #status { font-size: 1.35rem; font-weight: 700; margin-top: 12px; }
-aside .good { color: #6ee7b7; }
-aside .bad { color: #fda4af; }
+aside .good { color: #f4f4f2; }
+aside .bad { color: #aaa; }
 #detail { opacity: .75; }
 
 @media (max-width: 760px) {
