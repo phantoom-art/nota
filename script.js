@@ -113,7 +113,9 @@ function applyTheme() {
   const root = document.documentElement;
   root.dataset.accent = state.accent;
   root.dataset.mode = state.mode;
-  $('#mode').textContent = state.mode === 'dark' ? 'Light mode' : 'Dark mode';
+  $('#mode').checked = state.mode === 'dark';
+  $('#mode').setAttribute('aria-label', state.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  $('.nota-mode-label').textContent = state.mode === 'dark' ? '☾' : '☼';
   document.querySelectorAll('#themes button').forEach(b =>
     b.setAttribute('aria-pressed', b.dataset.accent === state.accent));
   save();
@@ -142,7 +144,7 @@ $('#themes').addEventListener('click', e => {
   state.accent = e.target.dataset.accent;
   applyTheme();
 });
-$('#mode').addEventListener('click', () => {
+$('#mode').addEventListener('change', () => {
   state.mode = state.mode === 'dark' ? 'light' : 'dark';
   applyTheme();
 });
