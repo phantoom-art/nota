@@ -2,13 +2,26 @@ const $ = (s, root = document) => root.querySelector(s);
 const KEY = 'semester-calculator';
 
 function load() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (!saved || typeof saved !== 'object') return {};
+    return saved;
+  } catch { return {}; }
 }
 const saved = load();
 const state = {
-  modules: saved.modules || [],
-  accent: saved.accent || 'indigo',
-  mode: saved.mode || 'dark',
+  modules: Array.isArray(saved.modules)
+    ? saved.modules.filter(module => module && typeof module === 'object').map(module => ({
+      name: typeof module.name === 'string' ? module.name : '',
+      coef: typeof module.coef === 'string' || typeof module.coef === 'number' ? String(module.coef) : '',
+      td: typeof module.td === 'string' || typeof module.td === 'number' ? String(module.td) : '',
+      tp: typeof module.tp === 'string' || typeof module.tp === 'number' ? String(module.tp) : '',
+      exam: typeof module.exam === 'string' || typeof module.exam === 'number' ? String(module.exam) : '',
+      hasTp: module.hasTp === true,
+    }))
+    : [],
+  accent: ['indigo', 'emerald', 'rose', 'amber'].includes(saved.accent) ? saved.accent : 'indigo',
+  mode: saved.mode === 'light' ? 'light' : 'dark',
 };
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
@@ -16,12 +29,22 @@ function save() {
 
 // Empty or out-of-range values are not counted
 function mark(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value === 'string' && value.trim() === '') return null;
   const n = Number(value);
-  return value !== '' && n >= 0 && n <= 20 ? n : null;
+  return value !== '' && Number.isFinite(n) && n >= 0 && n <= 20 ? n : null;
 }
 const round = n => Math.round((n + Number.EPSILON) * 100) / 100;
 
+function validCoef(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value === 'string' && value.trim() === '') return null;
+  const n = Number(value);
+  return value !== '' && Number.isFinite(n) && Number.isInteger(n) && n >= 1 && n <= 20 ? n : null;
+}
+
 function moduleGrade(m) {
+  if (!m) return null;
   const td = mark(m.td), tp = mark(m.tp), exam = mark(m.exam);
   if (td === null || exam === null || (m.hasTp && tp === null)) return null;
   const cc = m.hasTp ? (td + tp) / 2 : td;
@@ -33,11 +56,11 @@ function update() {
   document.querySelectorAll('.card').forEach((card, i) => {
     const m = state.modules[i];
     const grade = moduleGrade(m);
-    const coef = Number(m.coef);
+    const coef = validCoef(m.coef);
     const out = $('output', card);
     out.className = '';
     if (grade === null || !(coef > 0)) {
-      out.textContent = 'Enter the coef and all marks (0 to 20).';
+      out.textContent = 'Enter a whole coef (1 to 20) and all marks (0 to 20).';
       return;
     }
     const passed = round(grade) >= 10;
