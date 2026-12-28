@@ -115,22 +115,12 @@ details p { color: var(--muted); margin-top: 8px; }
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; margin-top: 30px; }
 /* From Uiverse.io by vaibhavchandranv - https://uiverse.io/vaibhavchandranv/serious-mule-45 */
 /* MIT License, Copyright (c) vaibhavchandranv (vaibhav chandra) */
-.nota-star-button { cursor: pointer; background: #111; color: #fff; border: 1px solid #303030; padding: 12px 25px; font-size: 16px; font-weight: 700; border-radius: 100px; text-decoration: none; transition: transform 500ms ease, background 500ms ease, color 500ms ease; display: inline-flex; align-items: center; gap: 10px; }
+.nota-star-button { cursor: pointer; background: #111; color: #fff; border: 1px solid #303030; padding: 8px 15px; font-size: 14px; font-weight: 700; border-radius: 100px; text-decoration: none; transition: transform 500ms ease, background 500ms ease, color 500ms ease; display: inline-flex; align-items: center; gap: 8px; }
 .nota-star-button:hover { transform: scale(1.1); }
 .nota-star-button:active { transform: scale(1); }
 .nota-star-button:hover .nota-star-icon { fill: #fff; transform: scale(1.1) rotate(360deg); filter: drop-shadow(0 0 5px rgb(255 255 255 / .8)) drop-shadow(0 0 10px rgb(255 255 255 / .6)); }
 .nota-star-button:hover .nota-star-text { filter: drop-shadow(0 0 5px rgb(255 255 255 / .2)) drop-shadow(0 0 10px rgb(255 255 255 / .4)); }
 .nota-star-text { transition: filter 1s ease; }
-.nota-star-icon { display: inline-block; width: 18px; height: 18px; margin-top: -3px; transition: transform 1s ease, filter 1s ease, fill 1s ease; }
+.nota-star-icon { display: inline-block; width: 15px; height: 15px; margin-top: -2px; transition: transform 1s ease, filter 1s ease, fill 1s ease; }
 :root[data-mode="dark"] .nota-star-button { background: #f4f4f2; color: #111; border-color: #fff; }
 :root[data-mode="dark"] .nota-star-button:hover .nota-star-icon { filter: drop-shadow(0 0 5px rgb(0 0 0 / .8)) drop-shadow(0 0 10px rgb(0 0 0 / .6)); }
-/* From Uiverse.io by EcheverriaJesus - https://uiverse.io/EcheverriaJesus/kind-badger-70 */
-/* MIT License, Copyright (c) EcheverriaJesus (Jesus) */
-.nota-github { position: relative; display: inline-flex; align-items: center; }
-.nota-github-button { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 50%; color: var(--text); text-decoration: none; }
-.nota-github-button svg { width: 32px; height: 32px; transition: transform 200ms ease, color 200ms ease; }
-.nota-github-button:hover svg,
-.nota-github-button:focus-visible svg { transform: scale(1.25); color: var(--accent); }
-.nota-github-tooltip { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 20; transform: translateX(-50%) scale(0); transform-origin: center bottom; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 0.875rem; font-weight: 700; line-height: 1; box-shadow: 0 8px 18px rgb(0 0 0 / .18); white-space: nowrap; transition: transform 300ms ease-in-out; pointer-events: none; }
-.nota-github:hover .nota-github-tooltip,
-.nota-github:focus-within .nota-github-tooltip { transform: translateX(-50%) scale(1); }
