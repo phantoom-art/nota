@@ -112,4 +112,14 @@ aside { background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--ac
 details { padding: 16px 20px; margin-bottom: 12px; }
 summary { cursor: pointer; font-weight: 500; }
 details p { color: var(--muted); margin-top: 8px; }
-footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center; margin-top: 30px; }
+footer { display: flex; align-items: center; justify-content: center; gap: 16px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; margin-top: 30px; }
+/* From Uiverse.io by EcheverriaJesus - https://uiverse.io/EcheverriaJesus/kind-badger-70 */
+/* MIT License, Copyright (c) EcheverriaJesus (Jesus) */
+.nota-github { position: relative; display: inline-flex; align-items: center; }
+.nota-github-button { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 50%; color: var(--text); text-decoration: none; }
+.nota-github-button svg { width: 32px; height: 32px; transition: transform 200ms ease, color 200ms ease; }
+.nota-github-button:hover svg,
+.nota-github-button:focus-visible svg { transform: scale(1.25); color: var(--accent); }
+.nota-github-tooltip { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 20; transform: translateX(-50%) scale(0); transform-origin: center bottom; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 0.875rem; font-weight: 700; line-height: 1; box-shadow: 0 8px 18px rgb(0 0 0 / .18); white-space: nowrap; transition: transform 300ms ease-in-out; pointer-events: none; }
+.nota-github:hover .nota-github-tooltip,
+.nota-github:focus-within .nota-github-tooltip { transform: translateX(-50%) scale(1); }
