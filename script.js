@@ -21,7 +21,6 @@ const state = {
     }))
     : [],
   accent: ['black', 'charcoal', 'gray', 'silver'].includes(saved.accent) ? saved.accent : 'black',
-  mode: saved.mode === 'light' ? 'light' : 'dark',
 };
 const receipt = $('#semester-receipt');
 const receiptAction = $('#receipt-action');
@@ -165,10 +164,6 @@ function render() {
 function applyTheme() {
   const root = document.documentElement;
   root.dataset.accent = state.accent;
-  root.dataset.mode = state.mode;
-  $('#mode').checked = state.mode === 'dark';
-  $('#mode').setAttribute('aria-label', state.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-  $('.nota-mode-label').textContent = state.mode === 'dark' ? '☾' : '☼';
   document.querySelectorAll('#themes button').forEach(b =>
     b.setAttribute('aria-pressed', b.dataset.accent === state.accent));
   save();
@@ -195,10 +190,6 @@ $('#reset').addEventListener('click', () => {
 $('#themes').addEventListener('click', e => {
   if (!e.target.dataset.accent) return;
   state.accent = e.target.dataset.accent;
-  applyTheme();
-});
-$('#mode').addEventListener('change', () => {
-  state.mode = state.mode === 'dark' ? 'light' : 'dark';
   applyTheme();
 });
 
