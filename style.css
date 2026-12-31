@@ -18,7 +18,8 @@ body > :not(#velaris-background) { position: relative; z-index: 1; }
 header, .hero, main { max-width: 1080px; margin: auto; }
 header, .controls, .row, .actions, #themes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 header { justify-content: space-between; padding: 18px 0; }
-.logo { font-weight: 700; font-size: 1.2rem; }
+.logo { display: inline-flex; align-items: center; font-weight: 700; font-size: 1.2rem; }
+.nota-particle-wordmark { display: block; width: 104px; height: 40px; }
 .hero { padding-top: 40px; }
 h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.02em; max-width: 14ch; }
 .hero p { font-size: 1.15rem; opacity: .85; margin: 16px 0 24px; max-width: 46ch; }

@@ -10,6 +10,7 @@ Simple, sharp, and named after the word for *grade* across Europe, **Nota** turn
 - **Live Semester Average:** Real-time weighted average with a visual `0 — 10 — 20` pass/fail ruler.
 - **Offline-First & Private:** Zero backend. All marks are saved locally in your browser i don't access your data.
 - **Theme:** Permanent black background with four monochrome accent palettes.
+- **Nota wordmark:** The brand name forms from monochrome particles.
 
 ## Run Locally
 1. Clone or download this repository.
@@ -24,6 +25,8 @@ and demo are in `components/ui/`, the conventional shadcn/ui location for
 reusable UI components; `lib/utils.ts` provides the standard `cn` helper. The
 same native WebGL renderer provides a monochrome, full-page background on
 Nota using its default black theme, without adding runtime dependencies.
+The particle text effect is scoped to the `Nota` wordmark, with its reusable
+component in `components/ui/particle-text-effect.tsx` and no added packages.
 
 To use these TSX files, set up a React + TypeScript + Tailwind app and initialize
 shadcn/ui. Keep the existing static app intact by creating the frontend in a

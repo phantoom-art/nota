@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nota — LMD Semester Calculator</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=black-theme-3">
+  <link rel="stylesheet" href="style.css?v=nota-wordmark-2">
 </head>
 <body>
   <canvas id="velaris-background" aria-hidden="true"></canvas>
   <div class="brand">
   <header>
-    <span class="logo">Nota</span>
+    <span class="logo">
+      <canvas id="nota-particle-wordmark" class="nota-particle-wordmark" role="img" aria-label="Nota"></canvas>
+    </span>
     <div class="controls">
       <div id="themes" role="group" aria-label="Color theme">
         <button data-accent="black" aria-label="Black"></button>
@@ -130,6 +132,7 @@
   </template>
 
   <script type="module" src="lib/velaris-static.js?v=black-theme-3"></script>
+  <script type="module" src="lib/particle-text-static.js?v=nota-wordmark-2"></script>
   <script src="script.js?v=black-theme-3"></script>
 </body>
 </html>
