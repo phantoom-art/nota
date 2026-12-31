@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nota — LMD Semester Calculator</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=nota-wordmark-2">
+  <link rel="stylesheet" href="components/ui/ParticleText.css?v=react-bits-1">
+  <link rel="stylesheet" href="style.css?v=react-bits-1">
 </head>
 <body>
   <canvas id="velaris-background" aria-hidden="true"></canvas>
   <div class="brand">
   <header>
-    <span class="logo">
-      <canvas id="nota-particle-wordmark" class="nota-particle-wordmark" role="img" aria-label="Nota"></canvas>
-    </span>
+    <div class="logo">
+      <div class="particle-text particle-text--brand" data-particle-text="Nota" data-particle-font-size="24px" data-particle-scatter="48">
+        <canvas class="particle-text__canvas" aria-hidden="true"></canvas>
+        <span class="particle-text__sr">Nota</span>
+      </div>
+    </div>
     <div class="controls">
       <div id="themes" role="group" aria-label="Color theme">
         <button data-accent="black" aria-label="Black"></button>
@@ -24,7 +28,10 @@
     </div>
   </header>
   <div class="hero">
-    <h1>Know your semester average</h1>
+    <h1 class="hero-title-particles particle-text particle-text--hero" data-particle-text="Know your semester average" data-particle-font-size="clamp(2.2rem, 6vw, 4rem)">
+      <canvas class="particle-text__canvas" aria-hidden="true"></canvas>
+      <span class="particle-text__sr">Know your semester average</span>
+    </h1>
     <p>Enter your TD, TP and exam marks and see where you stand, using LMD weighting.</p>
     <button class="btn" onclick="document.getElementById('add').click()">Add a module</button>
   </div>
@@ -132,7 +139,7 @@
   </template>
 
   <script type="module" src="lib/velaris-static.js?v=black-theme-3"></script>
-  <script type="module" src="lib/particle-text-static.js?v=nota-wordmark-2"></script>
+  <script type="module" src="lib/particle-text-static.js?v=react-bits-1"></script>
   <script src="script.js?v=black-theme-3"></script>
 </body>
 </html>

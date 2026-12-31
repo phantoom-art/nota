@@ -10,7 +10,7 @@ Simple, sharp, and named after the word for *grade* across Europe, **Nota** turn
 - **Live Semester Average:** Real-time weighted average with a visual `0 — 10 — 20` pass/fail ruler.
 - **Offline-First & Private:** Zero backend. All marks are saved locally in your browser i don't access your data.
 - **Theme:** Permanent black background with four monochrome accent palettes.
-- **Nota wordmark:** The brand name forms from monochrome particles.
+- **Particle typography:** “Nota” and “Know your semester average” assemble from monochrome particles.
 
 ## Run Locally
 1. Clone or download this repository.
@@ -24,13 +24,15 @@ use React, TypeScript, Tailwind CSS, or shadcn/ui. Its global stylesheet is
 and demo are in `components/ui/`, the conventional shadcn/ui location for
 reusable UI components; `lib/utils.ts` provides the standard `cn` helper. The
 same native WebGL renderer provides a monochrome, full-page background on
-Nota using its default black theme, without adding runtime dependencies.
-The particle text effect is scoped to the `Nota` wordmark, with its reusable
-component in `components/ui/particle-text-effect.tsx` and no added packages.
+Nota using its default black theme. React Bits' JavaScript + CSS `ParticleText`
+component is in `components/ui/ParticleText.jsx`; its renderer is shared with
+the static homepage so both the brand wordmark and hero heading use the same
+effect. `ParticleText.d.ts` provides props for TypeScript consumers. No packages
+were added.
 
-To use these TSX files, set up a React + TypeScript + Tailwind app and initialize
-shadcn/ui. Keep the existing static app intact by creating the frontend in a
-separate directory:
+To use the React components, set up a React + TypeScript + Tailwind app and
+initialize shadcn/ui. Keep the existing static app intact by creating the
+frontend in a separate directory:
 
 ```sh
 npm create vite@latest nota-ui -- --template react-ts
@@ -58,10 +60,21 @@ In `tsconfig.app.json`, add `"baseUrl": "."` and
 prompts, set the component path to `components`, the UI component path to
 `components/ui`, and the `@` alias to the project root. If the CLI asks for a
 stylesheet, use the app's CSS entry point. Copy `components/ui/` and
-`lib/utils.ts` into that app, then render `VelarisDemo` from its React entry
-point. The Vite React TypeScript template provides React, TypeScript, and the
+`lib/utils.ts` into that app. For `ParticleText`, also copy
+`lib/particle-text.js` and `lib/particle-text.d.ts`, then render it inside a
+sized container:
+
+```jsx
+import ParticleText from "@/components/ui/ParticleText";
+
+<div style={{ width: "100%", height: 360 }}>
+  <ParticleText text="Know your semester average" />
+</div>
+```
+
+The Vite React TypeScript template provides React, TypeScript, and the
 `@types/react` declarations. No image assets or icon packages are needed; the
-effect is drawn in WebGL.
+animated text uses the canvas API.
 
 ## Formula
 - **Without TP:** `Grade = (TD × 0.4) + (Exam × 0.6)`
