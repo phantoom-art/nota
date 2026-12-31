@@ -14,7 +14,7 @@ export interface VelarisProps {
   children?: ReactNode;
 }
 
-const DEFAULT_COLORS = ["#86efac", "#4ade80", "#059669", "#000000"];
+const DEFAULT_COLORS = ["#ffffff", "#bdbdbd", "#5c5c5c", "#000000"];
 
 const Velaris = ({
   bg = "#000000",

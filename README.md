@@ -22,8 +22,9 @@ use React, TypeScript, Tailwind CSS, or shadcn/ui. Its global stylesheet is
 `style.css`, and it has no existing component directory. The Velaris component
 and demo are in `components/ui/`, the conventional shadcn/ui location for
 reusable UI components; `lib/utils.ts` provides the standard `cn` helper. The
-same native WebGL renderer powers the animated Nota hero without adding runtime
-dependencies.
+same native WebGL renderer provides a monochrome, full-page background on
+Nota; its black/white palette follows the light/dark mode toggle without adding
+runtime dependencies.
 
 To use these TSX files, set up a React + TypeScript + Tailwind app and initialize
 shadcn/ui. Keep the existing static app intact by creating the frontend in a
