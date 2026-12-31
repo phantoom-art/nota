@@ -15,6 +15,49 @@ Simple, sharp, and named after the word for *grade* across Europe, **Nota** turn
 1. Clone or download this repository.
 2. Open `index.html` in any modern browser.
 
+## Velaris React component
+
+The current app is a dependency-free HTML/CSS/JavaScript project; it does not
+use React, TypeScript, Tailwind CSS, or shadcn/ui. Its global stylesheet is
+`style.css`, and it has no existing component directory. The Velaris component
+and demo are in `components/ui/`, the conventional shadcn/ui location for
+reusable UI components; `lib/utils.ts` provides the standard `cn` helper.
+
+To use these TSX files, set up a React + TypeScript + Tailwind app and initialize
+shadcn/ui. Keep the existing static app intact by creating the frontend in a
+separate directory:
+
+```sh
+npm create vite@latest nota-ui -- --template react-ts
+cd nota-ui
+npm install
+npm install tailwindcss @tailwindcss/vite clsx tailwind-merge
+npx shadcn@latest init
+```
+
+In `vite.config.ts`, add Tailwind's plugin and an `@` alias pointing to the
+project root (keep the template's existing React plugin):
+
+```ts
+import { fileURLToPath, URL } from "node:url";
+import tailwindcss from "@tailwindcss/vite";
+
+// Add to the existing defineConfig({...}):
+plugins: [react(), tailwindcss()],
+resolve: { alias: { "@": fileURLToPath(new URL(".", import.meta.url)) } },
+```
+
+In `tsconfig.app.json`, add `"baseUrl": "."` and
+`"paths": { "@/*": ["./*"] }` under `compilerOptions`. Add
+`@import "tailwindcss";` to the app's CSS entry point. In the shadcn CLI
+prompts, set the component path to `components`, the UI component path to
+`components/ui`, and the `@` alias to the project root. If the CLI asks for a
+stylesheet, use the app's CSS entry point. Copy `components/ui/` and
+`lib/utils.ts` into that app, then render `VelarisDemo` from its React entry
+point. The Vite React TypeScript template provides React, TypeScript, and the
+`@types/react` declarations. No image assets or icon packages are needed; the
+effect is drawn in WebGL.
+
 ## Formula
 - **Without TP:** `Grade = (TD × 0.4) + (Exam × 0.6)`
 - **With TP:** `CC = (TD + TP) / 2`, then `Grade = (CC × 0.4) + (Exam × 0.6)`
