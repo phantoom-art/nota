@@ -9,7 +9,7 @@ Simple, sharp, and named after the word for *grade* across Europe, **Nota** turn
 - **LMD Weighting:** Automatically calculates module grades (40% CC / 60% Exam), with optional TP averaging.
 - **Live Semester Average:** Real-time weighted average with a visual `0 — 10 — 20` pass/fail ruler.
 - **Offline-First & Private:** Zero backend. All marks are saved locally in your browser i don't access your data.
-- **Themes & Modes:** Dark/light mode toggle with four accent palettes, more themes and customisation tools will come soon.
+- **Theme:** Permanent black background with four monochrome accent palettes.
 
 ## Run Locally
 1. Clone or download this repository.
@@ -23,8 +23,7 @@ use React, TypeScript, Tailwind CSS, or shadcn/ui. Its global stylesheet is
 and demo are in `components/ui/`, the conventional shadcn/ui location for
 reusable UI components; `lib/utils.ts` provides the standard `cn` helper. The
 same native WebGL renderer provides a monochrome, full-page background on
-Nota; its black/white palette follows the light/dark mode toggle without adding
-runtime dependencies.
+Nota using its default black theme, without adding runtime dependencies.
 
 To use these TSX files, set up a React + TypeScript + Tailwind app and initialize
 shadcn/ui. Keep the existing static app intact by creating the frontend in a
