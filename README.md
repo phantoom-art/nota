@@ -15,13 +15,15 @@ Simple, sharp, and named after the word for *grade* across Europe, **Nota** turn
 1. Clone or download this repository.
 2. Open `index.html` in any modern browser.
 
-## Velaris React component
+## Velaris animated background
 
 The current app is a dependency-free HTML/CSS/JavaScript project; it does not
 use React, TypeScript, Tailwind CSS, or shadcn/ui. Its global stylesheet is
 `style.css`, and it has no existing component directory. The Velaris component
 and demo are in `components/ui/`, the conventional shadcn/ui location for
-reusable UI components; `lib/utils.ts` provides the standard `cn` helper.
+reusable UI components; `lib/utils.ts` provides the standard `cn` helper. The
+same native WebGL renderer powers the animated Nota hero without adding runtime
+dependencies.
 
 To use these TSX files, set up a React + TypeScript + Tailwind app and initialize
 shadcn/ui. Keep the existing static app intact by creating the frontend in a
